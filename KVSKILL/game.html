@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>game</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body{
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            align-items: center;
+        }
+
+        .game-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 20px;
+            background-color: #e3f2fd;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .container {
+            width: 600px;
+            height: 400px;
+            background-color: #e8f5e9;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 20px 20px;
+            border: 3px solid #1b5e20;
+            border-top: none;
+        }
+        
+        .ball {
+            width: 30px;
+            height: 30px;
+            background-color: blueaa;
+            border-radius: 50%;
+            position: absolute;
+            transition: transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .paddle {
+            position: absolute;
+            background-color: #3f51b5;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .horizontal-paddle {
+            width: 150px;
+            height: 15px;
+        }
+        
+        .vertical-paddle {
+            width: 15px;
+            height: 150px;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        
+
+
+    </style>
+</head>
+<body>
+    <h1>Bouncing game</h1>
+
+     <div class="game-info">
+        <div>Score: <span id="score">0</span></div>
+        <div>Lives:<span id="lives">0</span></div> 
+        <div>Timer: <span id="timer">0</span>s</div>
+     </div>
+     <div class="container">
+        <div class="ball" id="ball"></div>
+        <div class="paddle" id="paddle"></div>
+     </div>
+    
+     <script>
+        let score = 0;
+        let lives = 3;
+        let timer = 0;
+        let gameActive = false;
+
+        const scoreDisplay = document.getElementById(score);
+        const livesDisplay = document.getElementById(lives);
+        const timerDisplay = document.getElementById(timer);
+        const ball = document.getElementById(ball)
+        const container = document.getElementById(container);
+        const paddle = document.getElementById(paddle)
+
+        const ballSize = 30;
+        let ballX = 300;
+        let ballY = 200;
+        let ballspeedX = 3;
+        let ballspeedY = 3;
+        
+        const paddleSize = 150;
+        let paddleX = 225;
+        let paddleY = 0;
+
+        const containerWidth = 600;
+        const containerHeight = 400;
+
+        function initgame() {
+            score = 0;
+            lives = 3;
+            timer = 0;
+            gameActive = false;
+            
+
+            ballX = paddleX + paddleSize/2 - ballSize/2;
+            ballY = 5;
+            ballspeedX = 0;
+            ballspeedY = 0;
+
+            paddleX = containerWidth - paddleSize/2;
+            paddleY = 0;
+
+            updateDisplay();
+            updateBallPosition();
+            updatePaddlePositon();
+            
+        }
+
+        function updateDisplay() {
+             scoreDisplay.textContent = score;
+             livesDisplay.textContent = lives;
+             timerDisplay.textContent = Math.floor(timer);
+
+            
+        }
+
+        function updateBallPosition() {
+            ball.style.left = `${ballX}px`;
+            ball.style.top = `${ballY}px`;
+        }
+
+
+     </script>
+</body>
+</html>

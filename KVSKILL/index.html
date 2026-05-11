@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+         * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: url(gg.png);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .game-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 20px;
+            background-color: #e3f2fd;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .container {
+            width: 600px;
+            height: 400px;
+            background-color: #e8f5e9;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 20px 20px;
+            border: 3px solid #1b5e20;
+            border-top: none;
+        }
+        
+        .ball {
+            width: 30px;
+            height: 30px;
+            background-color: blueaa;
+            border-radius: 50%;
+            position: absolute;
+            transition: transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .paddle {
+            position: absolute;
+            background-color: #3f51b5;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .horizontal-paddle {
+            width: 150px;
+            height: 15px;
+        }
+        
+        .vertical-paddle {
+            width: 15px;
+            height: 150px;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #d32f2f;
+        }
+        
+        .modal input {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .modal button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        #okBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        #cancelBtn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        #rankingList {
+            text-align: left;
+            margin: 20px 0;
+            padding: 0 20px;
+        }
+        
+        #rankingList li {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+     </style>
+</head>
+<body>
+    <h1>Bouncing Ball Game</h1>
+    
+    <div class="game-container">
+        <div class="game-info">
+            <div>Score: <span id="score">0</span></div>
+            <div>Lives: <span id="lives">3</span></div>
+            <div>Timer: <span id="timer">0</span>s</div>
+        </div>
+        
+        <div class="container" id="container">
+            <div class="ball" id="ball"></div>
+            <div class="paddle horizontal-paddle" id="paddle"></div>
+        </div>
+        
+    </div>
+    
+    <!-- Game Over Modal -->
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content">
+            <h2>Game Over!</h2>
+            <div id="nameInputStep">
+                <p>Enter your name:</p>
+                <input type="text" id="playerName" placeholder="Your name">
+                <p>Score: <span id="finalScore">0</span></p>
+                <p>Timer: <span id="finalTimer">0</span>s</p>
+                <button id="okBtn">OK</button>
+                <button id="cancelBtn">Cancel</button>
+            </div>
+            <div id="rankingStep" style="display:none;">
+                <h3>Top 5 Ranking</h3>
+                <ol id="rankingList"></ol>
+                <p>Game will restart in <span id="countdown">3</span> seconds</p>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

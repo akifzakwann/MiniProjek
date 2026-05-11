@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Payment Form</title>
+	<style type="text/css">
+		
+		body{
+			font-family: arial, sans-sarif;
+			width: 1299px;
+			margin:px;
+		}
+
+		.htitle{
+			border: 2px solid black;
+			border-radius: 8px;
+			padding: 5px;
+			width: 800px;
+			margin: auto;
+
+
+		}
+
+		h2{
+			margin-top: 10px;
+		}
+
+		.mtitle{
+			font-weight: bold;
+			margin-top: 20px;
+		}
+
+		
+		.box{
+			border: 2px solid black;
+			width: 150px;
+			padding: ;
+			margin-left: 363px;
+			margin-bottom: 10px;
+			
+
+		}
+
+		.buttons2 {
+			margin-bottom: 5px;
+		}
+
+		.test{
+			
+
+		}
+
+		
+
+		
+
+
+	</style>
+</head>
+<body>
+	<div class="htitle">
+		<h2>Borang Pembayaran</h2>
+		<p>Sila isi setiap yang di bawah</p>
+
+		<div class="mtitle">Maklumat Pelanggan</div>
+		<form>
+			<br>
+			<table>
+				<tr>
+				    <div class="box">
+					<label>Gelaran</label><br>
+					
+					<input type="radio" name="gelaran" value="encik"> Encik
+					<br>
+					<input type="radio" name="gelaran" value="puan"> Puan
+				    </div>
+				</tr>
+			</table>
+
+			
+            <center>
+			<table class="test">
+				<tr>
+					<td>Nama: **</td>
+					<td><input type="text" name="fname" id="fname"></td>	
+					
+				</tr>
+				<tr>
+					
+					<td>Email: **</td>
+					<td><input type="text" name="femail" id="femail"></td>
+					
+					
+				</tr>
+				<tr>
+					
+					<td>Password: **</td>
+					<td><input type="text" name="fpass" id="fpass"></td>
+					
+				</tr>
+			</table>
+		</center>
+
+		
+
+			<div class="mtitle">Maklumat Pembayaran</div><br>
+			<center>
+			<table>
+			<tr>
+				<td>Jenis Pembayaran: **</td>
+				<td>
+				<select name="jenis">
+					<option value="">-- sila pilih --</option>
+					<option value="visa">Visa</option>
+					<option value="mastercard">Mastercard</option>
+					<option value="fpx">FPX</option>
+				</select>
+			    </td>
+            </tr>
+			<tr>
+				<td>Nombor kad: **</td>
+				<td><input type="text" name="kad"></td>
+			</tr>
+			<tr>
+				<td>Tarikh tamat: **</td>
+				<td><input type="date" name="tamat"></td>
+			</tr>
+				
+            </table>
+            <br>
+			<div class="buttons">
+				<input type="submit" value="Hantar Pembayaran">
+			</div>
+			<br>
+			<div class="buttons2">
+				<input type="reset" value="Batal">
+			</div>
+
+
+		</center>
+
+		</form>
+	</div>
+
+</body>
+</html>
